@@ -1,37 +1,35 @@
 from html import unescape
 import re
-import requests
-#from requests_html import AsyncHTMLSession
 
-from selenium.webdriver.chrome.options import Options
+from selenium import common
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
 
 import scraper.globals as sg
 
-def getHTMLFromLink(link: str) -> str:
-    #asession = AsyncHTMLSession()
-    #requestForPostHTML = await asession.get(link, headers=sg.headers)
-    #await requestForPostHTML.html.arender()
+def getHTMLFromLink(link: str, timeoutCondition: (lambda _: bool) = lambda _: False, timeoutTime: int = 60) -> str:
+    # Due to ubuntu (which my server runs on) not having selenium manager support, I have to manually specify the path to the firefox driver (geckodriver) which is provided by default on Ubuntu with firefox
+    try:
+        driver = webdriver.Chrome()
+    except common.exceptions.WebDriverException:
+        from selenium.webdriver.firefox.service import Service
+        firefox_service = Service(executable_path="/snap/bin/geckodriver")
+        driver = webdriver.Firefox(service = firefox_service)
 
-    chrome_options = Options()
-    #chrome_options.add_argument("--headless")
+    try:
+        driver.get(link)
 
-    driver = webdriver.Chrome(options=chrome_options)
-    driver.get(link)
+        # Waits until a post title is found; both the profile page and the post page have a post title, so this should work for both
+        wait = WebDriverWait(driver, timeout=timeoutTime)
+        wait.until(lambda _: timeoutCondition(driver.page_source))
+        
+        html = driver.page_source
+        driver.quit()
+    except Exception as e:
+        driver.quit()
+        raise Exception(f"Failed to get HTML from link '{link}': {e}")
 
-    # Waits until a post title is found; both the profile page and the post page have a post title, so this should work for both
-    wait = WebDriverWait(driver, timeout=60)
-    wait.until(lambda _ : re.search(sg.titleMatch, driver.page_source) is not None)
-    
-    postHTML = driver.page_source
-    driver.quit()
-
-
-    #requestForPostHTML = requests.get(link, headers=sg.headers)
-    #postHTML = requestForPostHTML.content.decode("utf-8")
-    open(f"{sg.postsDirectory}debug.html", "w", encoding="utf-8").write(postHTML)
-    return postHTML
+    return html
 
 
 def getPostLinkFromProfileHTML(profileHTML: str) -> (str | None):

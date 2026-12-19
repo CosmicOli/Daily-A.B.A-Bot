@@ -79,7 +79,7 @@ async def mainLoop():
         # I catch exceptions only to raise them again to make it explicitly clear and obvious which component of this function has failed
         try:
             try:
-                profileHTML = su.getHTMLFromLink(sg.profileLink)
+                profileHTML = su.getHTMLFromLink(sg.profileLink, sg.timeoutCondition)
             except Exception as e:
                 raise Exception("AN EXCEPTION IN THE PROFILEHTML REQUEST HAS OCCURED IN MAIN LOOP: " + str(e))
             else:

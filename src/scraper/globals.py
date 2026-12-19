@@ -1,4 +1,5 @@
 import os
+import re
 
 
 headers = {"User-Agent": os.getenv("USER_AGENT")}
@@ -12,4 +13,5 @@ postBodyMatch = f"content=\"({titleMatch}(?s:.)*?)\""
 postsDirectory = f"{os.getenv("POSTS_DIRECTORY")}"
 postTrackerFile = f"{postsDirectory}PostTracker.csv"
 postLinkPrefix = "https://x.com/EveryDayABA/status/"
+timeoutCondition = lambda pageSource : re.search(titleMatch, pageSource) is not None
 

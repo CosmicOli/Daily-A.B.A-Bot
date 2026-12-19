@@ -31,12 +31,12 @@ def downloadPostBodyFromHTML(html: str, title: str):
 
 def downloadPostBodyFromLink(link: str, title: str):
     # NOTE: This raises an exception if no post body is found
-    downloadPostBodyFromHTML(su.getHTMLFromLink(link), title)
+    downloadPostBodyFromHTML(su.getHTMLFromLink(link, sg.timeoutCondition), title)
 
 
 def downloadPost(ordinal: str, postLink: str):
     # NOTE: This raises an exception if the postLink is invalid
-    postHTML = su.getHTMLFromLink(postLink)
+    postHTML = su.getHTMLFromLink(postLink, sg.timeoutCondition)
     imageLink = su.getImageLinkFromPostHTML(postHTML)
 
     if (imageLink is None):
