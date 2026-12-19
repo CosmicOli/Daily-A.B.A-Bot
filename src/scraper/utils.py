@@ -1,12 +1,36 @@
 from html import unescape
 import re
 import requests
+#from requests_html import AsyncHTMLSession
+
+from selenium.webdriver.chrome.options import Options
+from selenium import webdriver
+from selenium.webdriver.support.wait import WebDriverWait
 
 import scraper.globals as sg
 
 def getHTMLFromLink(link: str) -> str:
-    requestForPostHTML = requests.get(link, headers=sg.headers)
-    postHTML = requestForPostHTML.content.decode("utf-8")
+    #asession = AsyncHTMLSession()
+    #requestForPostHTML = await asession.get(link, headers=sg.headers)
+    #await requestForPostHTML.html.arender()
+
+    chrome_options = Options()
+    #chrome_options.add_argument("--headless")
+
+    driver = webdriver.Chrome(options=chrome_options)
+    driver.get(link)
+
+    # Waits until a post title is found; both the profile page and the post page have a post title, so this should work for both
+    wait = WebDriverWait(driver, timeout=60)
+    wait.until(lambda _ : re.search(sg.titleMatch, driver.page_source) is not None)
+    
+    postHTML = driver.page_source
+    driver.quit()
+
+
+    #requestForPostHTML = requests.get(link, headers=sg.headers)
+    #postHTML = requestForPostHTML.content.decode("utf-8")
+    open(f"{sg.postsDirectory}debug.html", "w", encoding="utf-8").write(postHTML)
     return postHTML
 
 
