@@ -1,22 +1,26 @@
 from html import unescape
+import os
 import re
 
 from selenium import common
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
-
-# Imported due to my Ubuntu server not having selenium manager support, so I manually include firefox
+from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.service import Service
 
 import scraper.globals as sg
 
 def getHTMLFromLink(link: str, timeoutCondition: (lambda _: bool) = lambda _: True, timeoutTime: int = 0) -> str:
+    options = Options()
+    options.add_argument("--headless")
+    
     # Due to ubuntu (which my server runs on) not having selenium manager support, I have to manually specify the path to the firefox driver (geckodriver) which is provided by default on Ubuntu with firefox
     try:
-        driver = webdriver.Chrome()
+        driver = webdriver.Firefox(options=options)
     except common.exceptions.WebDriverException:
-        firefox_service = Service(executable_path="/snap/bin/geckodriver")
-        driver = webdriver.Firefox(service = firefox_service)
+        firefox_service = Service(executable_path=os.getenv("BACKUP_GECKODRIVER_PATH"))
+        driver = webdriver.Firefox(service = firefox_service, options=options)
+
 
     try:
         driver.get(link)
@@ -28,7 +32,7 @@ def getHTMLFromLink(link: str, timeoutCondition: (lambda _: bool) = lambda _: Tr
         html = driver.page_source
         driver.quit()
     except Exception as e:
-        #driver.quit()
+        driver.quit()
         raise Exception(f"Failed to get HTML from link '{link}': {e}")
 
     return html

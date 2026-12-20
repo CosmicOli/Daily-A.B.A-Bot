@@ -1,7 +1,7 @@
 # Daily-A.B.A-Bot
 A simple discord bot for posting the daily A.B.A post from https://x.com/EveryDayABA
   
-Uses the python library [requests](https://pypi.org/project/requests/) to web-scrape the most recent daily post  
+Uses the python libraries [requests](https://pypi.org/project/requests/) and [selenium](https://pypi.org/project/selenium/) to web-scrape the most recent daily post  
   
 This was not made in association with @EveryDayABA  
 
@@ -12,11 +12,15 @@ A .env file needs to be created in the root directory of this repository, with t
 - USER_AGENT: The user-agent http header for your bot instance, used for web-scraping  
 - DISCORD_TOKEN: The discord bot token for your bot instance, used to connect the running code to a particular discord bot  
 - POSTS_DIRECTORY: A specified directory for your downloaded posts and tracking file to reside  
+
+If your OS does not support Selenium Manager, an additional variable needs to be added:
+- BACKUP_GECKODRIVER_PATH: The path to an installation of geckodriver that Selenium requires to function
   
 The following non-standard libraries need installing for this project:
 - discord.py
 - dotenv
 - requests
+- selenium
 
 Before first running the bot, run tests/main.py; if there is a discrepency between the number of tests attempted and tests passed, consult the particular test logs for the failed tests. It may be the case that due to spotty internet, certain tests fail; if this is the case, the bot may function correctly regardless but it is recommended that a stable internet is used for the most reliable experience.  
 NOTE: It is not guaranteed that the bot will work when passing all tests, just that it is very likely to work; this is elaborated on in Information below
@@ -45,3 +49,5 @@ The tests cover most functionality of the bot, but misses some notable "untestab
 - Any x.com specific downloading/processing (this is technically not untestable, however x.com has harsh rate-limit rules so I opted out of requiring requests to x.com in the test cases; in most cases however, x.com is simply replaced with a non-rate-limited source)  
   
 NOTE: Tests were written to test that functions adhere to a correct standard, and the code was rewritten to fit that standard if it did not; mostly, the tests are designed to be testing the effects of functions and not 'how' those effects are produced, such that any solution to the problems that fit the standards will pass the tests  
+
+Originally, this bot was designed to only use [requests](https://pypi.org/project/requests/), however X later required javascript support to access the relevant information. This led to a pivot to using selenium to load webpages; as of 20th December 2026 X responds with an error 403 (forbidden) when using headless Chrome, so headless Firefox is used instead.
