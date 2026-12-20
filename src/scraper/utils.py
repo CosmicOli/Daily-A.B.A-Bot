@@ -5,14 +5,16 @@ from selenium import common
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
 
+# Imported due to my Ubuntu server not having selenium manager support, so I manually include firefox
+from selenium.webdriver.firefox.service import Service
+
 import scraper.globals as sg
 
-def getHTMLFromLink(link: str, timeoutCondition: (lambda _: bool) = lambda _: False, timeoutTime: int = 60) -> str:
+def getHTMLFromLink(link: str, timeoutCondition: (lambda _: bool) = lambda _: True, timeoutTime: int = 0) -> str:
     # Due to ubuntu (which my server runs on) not having selenium manager support, I have to manually specify the path to the firefox driver (geckodriver) which is provided by default on Ubuntu with firefox
     try:
         driver = webdriver.Chrome()
     except common.exceptions.WebDriverException:
-        from selenium.webdriver.firefox.service import Service
         firefox_service = Service(executable_path="/snap/bin/geckodriver")
         driver = webdriver.Firefox(service = firefox_service)
 
@@ -26,7 +28,7 @@ def getHTMLFromLink(link: str, timeoutCondition: (lambda _: bool) = lambda _: Fa
         html = driver.page_source
         driver.quit()
     except Exception as e:
-        driver.quit()
+        #driver.quit()
         raise Exception(f"Failed to get HTML from link '{link}': {e}")
 
     return html

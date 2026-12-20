@@ -79,12 +79,12 @@ async def mainLoop():
         # I catch exceptions only to raise them again to make it explicitly clear and obvious which component of this function has failed
         try:
             try:
-                profileHTML = su.getHTMLFromLink(sg.profileLink, sg.timeoutCondition)
+                profileHTML = su.getHTMLFromLink(sg.profileLink, sg.timeoutCondition, sg.timeoutTime)
             except Exception as e:
                 raise Exception("AN EXCEPTION IN THE PROFILEHTML REQUEST HAS OCCURED IN MAIN LOOP: " + str(e))
             else:
                 try:
-                    flag = sd.downloadMostRecentPostFromProfileHTML(profileHTML)
+                    flag = sd.downloadMostRecentPostFromProfileHTML(profileHTML, sg.timeoutCondition, sg.timeoutTime)
                 except Exception as e:
                     raise Exception("AN EXCEPTION IN THE DOWNLOAD HAS OCCURED IN MAIN LOOP: " + str(e))
                 else:
