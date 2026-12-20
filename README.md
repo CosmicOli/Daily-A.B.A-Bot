@@ -1,7 +1,7 @@
 # Daily-A.B.A-Bot
 A simple discord bot for posting the daily A.B.A post from https://x.com/EveryDayABA
   
-Uses the python libraries [requests](https://pypi.org/project/requests/) and [selenium](https://pypi.org/project/selenium/) to web-scrape the most recent daily post  
+Uses the python libraries [Requests](https://pypi.org/project/requests/) and [Selenium](https://pypi.org/project/selenium/) to web-scrape the most recent daily post  
   
 This was not made in association with @EveryDayABA  
 
@@ -9,10 +9,10 @@ This was not made in association with @EveryDayABA
 This setup assumes knowledge of how to run python scripts, write .env files, and install python libraries  
   
 A .env file needs to be created in the root directory of this repository, with three environment variables:  
-- USER_AGENT: The user-agent http header for your bot instance, used for web-scraping  
+- USER_AGENT: The user-agent http header for your bot instance, used for web-scraping the relevant images using Requests  
 - DISCORD_TOKEN: The discord bot token for your bot instance, used to connect the running code to a particular discord bot  
 - POSTS_DIRECTORY: A specified directory for your downloaded posts and tracking file to reside  
-
+  
 If your OS does not support Selenium Manager, an additional variable needs to be added:
 - BACKUP_GECKODRIVER_PATH: The path to an installation of geckodriver that Selenium requires to function
   
@@ -50,4 +50,4 @@ The tests cover most functionality of the bot, but misses some notable "untestab
   
 NOTE: Tests were written to test that functions adhere to a correct standard, and the code was rewritten to fit that standard if it did not; mostly, the tests are designed to be testing the effects of functions and not 'how' those effects are produced, such that any solution to the problems that fit the standards will pass the tests  
 
-Originally, this bot was designed to only use [requests](https://pypi.org/project/requests/), however X later required javascript support to access the relevant information. This led to a pivot to using selenium to load webpages; as of 20th December 2026 X responds with an error 403 (forbidden) when using headless Chrome, so headless Firefox is used instead.
+NOTE: Originally, this bot was designed to only use Requests, however X later required javascript support to access the relevant information. This led to a pivot to using Selenium to load webpages; as of 20th December 2026 X responds with an error 403 (forbidden) when using headless Chrome, so headless Firefox is used instead.

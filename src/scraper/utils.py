@@ -14,13 +14,12 @@ def getHTMLFromLink(link: str, timeoutCondition: (lambda _: bool) = lambda _: Tr
     options = Options()
     options.add_argument("--headless")
     
-    # Due to ubuntu (which my server runs on) not having selenium manager support, I have to manually specify the path to the firefox driver (geckodriver) which is provided by default on Ubuntu with firefox
+    # Some OS do not have selenium manager support, so a backup manually set path is used when Selenium Manager fails
     try:
         driver = webdriver.Firefox(options=options)
     except common.exceptions.WebDriverException:
         firefox_service = Service(executable_path=os.getenv("BACKUP_GECKODRIVER_PATH"))
         driver = webdriver.Firefox(service = firefox_service, options=options)
-
 
     try:
         driver.get(link)
