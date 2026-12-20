@@ -154,9 +154,10 @@ t.attemptTest(testGroupName, 8)
 # That being said, I have added the next two instances of the function to guarantee that when no link is present and when the link is present the body is succesfully returned, as if g.testPostHTML changes it is important both parts of the test occur
 # I am hence somewhat tailoring this to the function itself (or, I guess the regex pattern), which while not ideal is necessary for proper testing
 # Congratulations this regex and the side effects, you are hence by proxy promoted to being part of the spec :confetti:
+# NOTE: Later Oli here... so the regex changed and the test failed. I've updated this code to factor out the regex stuff to be in globals.py instead. I'm leaving these comments here because honestly it's kinda funny.
 body = su.getBodyFromPostHTML(testPostHTML)
-body = su.getBodyFromPostHTML("text:\"" + body + "\"")
-body = su.getBodyFromPostHTML("text:\"" + body + " https://t.co/test1test2" + "\"")
+body = su.getBodyFromPostHTML(g.postBodyMatchRegexPrefix + body + g.postBodyMatchRegexSuffix)
+body = su.getBodyFromPostHTML(g.postBodyMatchRegexPrefix + body + " https://t.co/test1test2" + g.postBodyMatchRegexSuffix)
 
 if (body == g.testPostBody):
     t.passCurrentTest(f"body={body}")
